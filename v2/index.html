@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Love on the Rocks — Mobile Bar for Orlando &amp; Tampa</title>
+<meta name="description" content="A mobile bar for backyard weddings, showers, and Florida afternoons. We bring the bar, the ice, the glassware and the bartenders. Serving Orlando, Tampa &amp; Central Florida.">
+<meta name="theme-color" content="#FDF8F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23E8A33D'/%3E%3Cg stroke='%23FDF8F0' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M16 5v22M5 16h22M8.2 8.2l15.6 15.6M23.8 8.2L8.2 23.8'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3' fill='%23C4623C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,600..700;1,9..144,600..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ inline SVG sprite: wordmark, citrus accents, icons ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+
+    <!-- logo mark: a hand-cut citrus wheel over a glass rim -->
+    <symbol id="i-mark" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="19.4" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-dasharray="104 8" transform="rotate(-18 24 24)"/>
+      <circle cx="24" cy="24" r="13.2" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"/>
+      <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".8">
+        <path d="M24 11.6V36.4"/><path d="M11.6 24H36.4"/>
+        <path d="M15.2 15.2 32.8 32.8"/><path d="M32.8 15.2 15.2 32.8"/>
+      </g>
+      <circle cx="24" cy="24" r="3" fill="currentColor"/>
+    </symbol>
+
+    <!-- full citrus wheel, used large behind the hero -->
+    <symbol id="i-wheel" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".8"/>
+      <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".85">
+        <path d="M50 13v74"/><path d="M13 50h74"/>
+        <path d="M23.9 23.9 76.1 76.1"/><path d="M76.1 23.9 23.9 76.1"/>
+      </g>
+      <circle cx="50" cy="50" r="5" fill="currentColor" opacity=".7"/>
+    </symbol>
+
+    <!-- half orange slice -->
+    <symbol id="i-slice" viewBox="0 0 120 64">
+      <path d="M4 60a56 56 0 0 1 112 0Z" fill="currentColor" opacity=".16"/>
+      <path d="M4 60a56 56 0 0 1 112 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M14 60a46 46 0 0 1 92 0" fill="none" stroke="currentColor" stroke-width="2" opacity=".7"/>
+      <g stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".7">
+        <path d="M60 60V15"/><path d="M60 60 28 27"/><path d="M60 60 92 27"/>
+        <path d="M60 60 42 18"/><path d="M60 60 78 18"/>
+      </g>
+    </symbol>
+
+    <!-- lime wedge -->
+    <symbol id="i-wedge" viewBox="0 0 72 72">
+      <path d="M8 64C8 33.1 33.1 8 64 8v56Z" fill="currentColor" opacity=".18"/>
+      <path d="M8 64C8 33.1 33.1 8 64 8v56Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".65">
+        <path d="M64 64 26 50"/><path d="M64 64 36 36"/><path d="M64 64 50 26"/>
+      </g>
+    </symbol>
+
+    <!-- sprig of mint / leaf -->
+    <symbol id="i-leaf" viewBox="0 0 64 64">
+      <path d="M56 8C29 8 12 22 10 42c-1 8 2 12 2 12" fill="none" stroke="currentColor"
+            stroke-width="3" stroke-linecap="round"/>
+      <path d="M56 8c-3 20-15 30-32 32 2-19 14-29 32-32Z" fill="currentColor" opacity=".2"/>
+      <path d="M56 8c-3 20-15 30-32 32 2-19 14-29 32-32Z" fill="none" stroke="currentColor"
+            stroke-width="2.4" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- rough hand-drawn underline for headline emphasis -->
+    <symbol id="i-swoosh" viewBox="0 0 200 14" preserveAspectRatio="none">
+      <path d="M3 9c34-5 71-7 106-5 30 2 55 5 88 2" fill="none" stroke="currentColor"
+            stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- trust + utility icons -->
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.6 6v5.6c0 4.4 3 8.1 7.4 9.4 4.4-1.3 7.4-5 7.4-9.4V6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.6-6 6.6-11A6.6 6.6 0 0 0 5.4 10c0 5 6.6 11 6.6 11Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.8 20c.6-3.4 3.1-5.4 6.2-5.4s5.6 2 6.2 5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16 5.6a3.3 3.3 0 0 1 0 6.3M17.6 14.9c2.2.6 3.7 2.5 4.1 5.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20.2l.9-3.8L16.1 5.2a2.1 2.1 0 0 1 3 3L7.8 19.3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.4 6.9 17.1 9.6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14M13 6.5 18.5 12 13 17.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.9" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.4 3.6h3l1.5 3.9-2 1.5a11.4 11.4 0 0 0 6.1 6.1l1.5-2 3.9 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.4 5.8a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.2" width="18" height="13.6" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4.6 7.6 6.3 4.7c.7.5 1.5.5 2.2 0l6.3-4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ================================ HEADER ================================ -->
+<header class="site-head" id="top">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Love on the Rocks — home">
+      <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#i-mark"></use></svg></span>
+      <span class="brand-type">
+        <span class="brand-1">Love on</span>
+        <span class="brand-2">the Rocks</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navPanel">
+      <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="nav-toggle-label">Menu</span>
+    </button>
+
+    <nav class="nav" id="navPanel" aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm nav-cta" href="#quote">Request a Quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================================ HERO ================================ -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+
+      <div class="hero-copy">
+        <p class="hero-chip">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg>
+          Serving Orlando, Tampa &amp; Central Florida
+        </p>
+
+        <h1 id="hero-h" class="hero-title">
+          Love on
+          <span class="hero-title-em">the Rocks
+            <svg class="swoosh" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#i-swoosh"></use></svg>
+          </span>
+        </h1>
+
+        <p class="hero-lede">A mobile bar for backyard weddings, baby showers, and every
+          Florida afternoon that deserves a better drink than whatever&rsquo;s left in the cooler.</p>
+
+        <p class="hero-sub">We pull up with the whole bar: ice, glassware, mixers, fresh citrus,
+          and bartenders who&rsquo;ll know your name by the second round. You buy the liquor and keep
+          whatever&rsquo;s left over. We take care of literally everything else.</p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#quote">Request a Quote
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg>
+          </a>
+          <a class="btn btn-ghost" href="#packages">See Packages</a>
+        </div>
+
+        <p class="hero-foot">Usually back to you the same day, often within an hour or two,
+          unless we&rsquo;re elbow-deep in a Saturday event.</p>
+      </div>
+
+      <div class="hero-art">
+        <div class="art-disc" aria-hidden="true"></div>
+        <svg class="art-wheel" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#i-wheel"></use></svg>
+        <svg class="art-slice" viewBox="0 0 120 64" aria-hidden="true" focusable="false"><use href="#i-slice"></use></svg>
+        <svg class="art-wedge" viewBox="0 0 72 72" aria-hidden="true" focusable="false"><use href="#i-wedge"></use></svg>
+        <svg class="art-leaf" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#i-leaf"></use></svg>
+        <div class="art-card">
+          <span class="art-card-k">A typical Saturday</span>
+          <span class="art-card-v">Backyard, 60 guests</span>
+          <span class="art-card-n">One bartender, four-drink menu, one very good margarita.</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================== TRUST BAR ============================== -->
+  <section class="trust" aria-label="Why book us">
+    <div class="wrap trust-in">
+      <!-- GATED: only true once the liquor liability policy is bound -->
+      <p class="trust-item">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg>
+        <span><strong>Fully insured</strong><span class="trust-note">COI for your venue on request</span></span>
+      </p>
+      <p class="trust-item">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg>
+        <span><strong>Orlando + Tampa</strong><span class="trust-note">And most of the I&#8209;4 corridor</span></span>
+      </p>
+      <p class="trust-item">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-people"></use></svg>
+        <span><strong>Pro bartender network</strong><span class="trust-note">Working bartenders, not weekend help</span></span>
+      </p>
+      <p class="trust-item">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pen"></use></svg>
+        <span><strong>Custom menus</strong><span class="trust-note">Built around what you actually drink</span></span>
+      </p>
+    </div>
+  </section>
+
+  <!-- =============================== SERVICES =============================== -->
+  <section class="sec services" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="sec-head sec-head--split">
+        <h2 id="services-h" class="h2">Three kinds of parties,<br>one very good bar.</h2>
+        <p class="sec-intro">The setup changes, the standard doesn&rsquo;t. Fresh juice, real ice,
+          clean glassware, and someone behind the bar who&rsquo;s genuinely happy to be there.</p>
+      </div>
+
+      <div class="svc-grid">
+
+        <article class="svc svc--lead">
+          <span class="svc-badge">Most booked</span>
+          <h3 class="h3">Weddings</h3>
+          <p>Sunset toasts, a signature drink named after your dog, and a line that never gets
+            longer than two people. We build the whole night around your timeline. Cocktail
+            hour pours fast, dinner service stays quiet, and the last hour gets loud on purpose.
+            We&rsquo;ll coordinate with your planner and caterer so nobody&rsquo;s guessing where the
+            bar goes at 3pm.</p>
+          <ul class="svc-list">
+            <li>Cocktail hour, dinner and reception service</li>
+            <li>Two signature drinks named however you like</li>
+            <li>Champagne pour for the toast, on us</li>
+            <!-- GATED: only true once the liquor liability policy is bound -->
+            <li>Venue COI handled before the day</li>
+          </ul>
+          <svg class="svc-deco" viewBox="0 0 120 64" aria-hidden="true" focusable="false"><use href="#i-slice"></use></svg>
+        </article>
+
+        <article class="svc">
+          <h3 class="h3">Private Parties</h3>
+          <p>Backyard birthdays, baby showers, graduation cookouts, Sunday-afternoon anything.
+            This is our favorite lane: small enough to be personal, loose enough to be fun.
+            We&rsquo;ll set up on a patio, a driveway, a dock, or a garage, and we&rsquo;ll make the
+            kids&rsquo; table a mocktail station so nobody feels left out.</p>
+          <svg class="svc-deco" viewBox="0 0 72 72" aria-hidden="true" focusable="false"><use href="#i-wedge"></use></svg>
+        </article>
+
+        <article class="svc">
+          <h3 class="h3">Corporate <span class="amp">&amp;</span> Brand Events</h3>
+          <p>Company holiday parties, office milestones, storefront openings, vendor
+            appreciation nights. You get an invoice that makes sense to accounting, a bar
+            that looks good in photos, and staff who can read a room full of people who
+            still have to see each other Monday.</p>
+          <svg class="svc-deco" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#i-leaf"></use></svg>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ HOW IT WORKS ============================ -->
+  <section class="sec how" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="how-h" class="h2">How it works</h2>
+        <p class="sec-intro">Four steps, no mystery, no surprise line items the week of.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-n" aria-hidden="true">1</span>
+          <h3 class="h4">Tell us about your event</h3>
+          <p>Date, place, headcount, and what your people actually drink. A backyard shower for
+            30 and a 180-guest reception are different animals. Five minutes on the phone
+            sorts out which one we&rsquo;re building.</p>
+        </li>
+        <li class="step">
+          <span class="step-n" aria-hidden="true">2</span>
+          <h3 class="h4">We design your bar and custom menu</h3>
+          <p>You get a written proposal: the drink list, how many bartenders, what the bar looks
+            like, when we arrive, when we break down. Change anything you want before you sign.</p>
+        </li>
+        <li class="step">
+          <span class="step-n" aria-hidden="true">3</span>
+          <h3 class="h4">You buy the alcohol, we send an exact shopping list</h3>
+          <p>Down to the bottle. Brands, sizes, quantities, and which store near you has it for
+            less. You buy at retail instead of paying a bar markup, and every unopened bottle
+            goes home with you.</p>
+        </li>
+        <li class="step">
+          <span class="step-n" aria-hidden="true">4</span>
+          <h3 class="h4">We arrive early, set up, and run your bar</h3>
+          <p>Bar, ice, coolers, glassware, mixers, garnish, tools, napkins, the works. We&rsquo;re
+            there an hour before your first guest and we leave the space cleaner than we
+            found it.</p>
+        </li>
+      </ol>
+
+      <aside class="savings">
+        <div class="savings-body">
+          <h3 class="h3">Why you buy the liquor, and why that&rsquo;s good news</h3>
+          <p>Most bar companies buy the alcohol for you and mark it up, sometimes two or three
+            times over. We don&rsquo;t. You buy it at retail with our exact list in hand, and the
+            difference stays in your pocket. On a 100-guest party that gap is usually the single
+            biggest line item you can control, and leftovers become your liquor cabinet on
+            Monday instead of somebody else&rsquo;s inventory.</p>
+          <p class="savings-fine">You&rsquo;re never guessing. The list tells you exactly what to buy,
+            where, and how much, and we&rsquo;ll happily go over it with you before you shop.</p>
+        </div>
+        <svg class="savings-deco" viewBox="0 0 120 64" aria-hidden="true" focusable="false"><use href="#i-slice"></use></svg>
+      </aside>
+    </div>
+  </section>
+
+  <!-- =============================== PACKAGES =============================== -->
+  <section class="sec packages" id="packages" aria-labelledby="pkg-h">
+    <div class="wrap">
+      <div class="sec-head sec-head--split">
+        <h2 id="pkg-h" class="h2">Packages</h2>
+        <p class="sec-intro">Priced per guest, everything except the alcohol. Four hours of
+          service on The Toast and The Reception, five on The Signature, and every package has
+          an event minimum. Longer events, extra bars and travel outside our home counties get
+          quoted on top, always before you commit to anything.</p>
+      </div>
+
+      <div class="tiers">
+
+        <article class="tier">
+          <h3 class="h3">The Toast</h3>
+          <p class="tier-for">Showers, birthdays, cookouts, up to about 75 guests</p>
+          <p class="tier-price"><span class="tier-num">{{TIER_1_PRICE}}</span> <span class="tier-per">per guest</span> <span class="tier-per">$750 event minimum</span></p>
+          <ul class="tier-list">
+            <li>One bartender, four hours of service</li>
+            <li>Portable bar, coolers, tools and ice</li>
+            <li>Beer and wine service plus two signature cocktails</li>
+            <li>Mixers, fresh citrus and garnish</li>
+            <li>Disposable barware, straws and napkins</li>
+            <li>Your exact shopping list, one week out</li>
+          </ul>
+          <a class="btn btn-ghost btn-full" href="#quote">Quote The Toast</a>
+        </article>
+
+        <article class="tier tier--feat">
+          <span class="tier-flag">The one most people pick</span>
+          <h3 class="h3">The Reception</h3>
+          <p class="tier-for">Weddings and receptions with a guest list, up to 150 guests</p>
+          <p class="tier-price"><span class="tier-num">{{TIER_2_PRICE}}</span> <span class="tier-per">per guest</span> <span class="tier-per">$950 event minimum</span></p>
+          <ul class="tier-list">
+            <li>Two bartenders from 100 guests, four hours of service</li>
+            <li>Finished bar front, second bar surface and printed menu cards</li>
+            <li>Full bar plus our four-drink wedding standard</li>
+            <li>Premium tonic and ginger, fresh citrus, full garnish tray</li>
+            <li>A zero-proof station nobody has to apologize for</li>
+            <li>Batching, so cocktail hour never backs up</li>
+            <li>Timeline planning with your planner or caterer</li>
+          </ul>
+          <a class="btn btn-primary btn-full" href="#quote">Quote The Reception</a>
+        </article>
+
+        <article class="tier">
+          <h3 class="h3">The Signature</h3>
+          <p class="tier-for">Large receptions and corporate nights, up to 150 guests</p>
+          <p class="tier-price"><span class="tier-num">{{TIER_3_PRICE}}</span> <span class="tier-per">per guest</span> <span class="tier-per">$1,400 event minimum</span></p>
+          <ul class="tier-list">
+            <li>Two bartenders and a barback at 150 guests, five hours of service</li>
+            <li>Craft menu, up to eight drinks plus zero-proof</li>
+            <li>Two bar surfaces, printed cards at every table</li>
+            <li>Tray-passed welcome cocktail on arrival</li>
+            <li>Fresh-pressed juice, house syrups and bitters</li>
+            <li>Menu design consult and a cocktail built just for you</li>
+            <li>Site walkthrough and load-in coordination with the venue</li>
+          </ul>
+          <a class="btn btn-ghost btn-full" href="#quote">Quote The Signature</a>
+        </article>
+
+      </div>
+
+      <p class="tier-fine">Not sure which one fits? Tell us the headcount and we&rsquo;ll tell you
+        straight, including when the smaller package is the right call.</p>
+    </div>
+  </section>
+
+  <!-- ============================ SIGNATURE MENU ============================ -->
+  <section class="sec menu" id="menu" aria-labelledby="menu-h">
+    <div class="wrap menu-wrap">
+      <div class="menu-head">
+        <h2 id="menu-h" class="h2">Six we&rsquo;re proud of</h2>
+        <p class="sec-intro">A starting point, not a rulebook. Every menu we build gets rewritten
+          around your people: your grandmother&rsquo;s old fashioned, your college drink, the
+          thing you had on your honeymoon. Tell us and we&rsquo;ll make it.</p>
+        <svg class="menu-deco" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#i-leaf"></use></svg>
+      </div>
+
+      <dl class="drinks">
+        <div class="drink">
+          <dt>Honeybell Margarita</dt>
+          <dd>Blanco tequila, honeybell orange, lime, a chili-salt rim if you&rsquo;re brave.</dd>
+        </div>
+        <div class="drink">
+          <dt>Porch Swing Lemonade</dt>
+          <dd>Bourbon, lemon, mint from the garden, iced tea floated on top.</dd>
+        </div>
+        <div class="drink">
+          <dt>Gulf Breeze Paloma</dt>
+          <dd>Tequila, grapefruit pressed that morning, lime, salt, plenty of soda.</dd>
+        </div>
+        <div class="drink">
+          <dt>Key Lime Daiquiri</dt>
+          <dd>White rum, key lime, a spoon of graham-toasted sugar. Tastes like the pie.</dd>
+        </div>
+        <div class="drink">
+          <dt>Sandhill Old Fashioned</dt>
+          <dd>Rye, orange-blossom honey, a wide strip of Florida orange peel.</dd>
+        </div>
+        <div class="drink">
+          <dt>Winter Park Spritz</dt>
+          <dd>Prosecco, bitter orange aperitivo, soda. The one nobody stops drinking.</dd>
+        </div>
+      </dl>
+
+      <p class="menu-note">Every menu includes a zero-proof version of at least two drinks, made
+        with the same care and served in the same glass. Nobody should get handed a soda in a
+        plastic cup at your wedding.</p>
+    </div>
+  </section>
+
+  <!-- ================================ GALLERY ================================ -->
+  <section class="sec gallery" id="gallery" aria-labelledby="gal-h">
+    <div class="wrap">
+      <div class="sec-head sec-head--split">
+        <h2 id="gal-h" class="h2">Around the bar</h2>
+        <p class="sec-intro">Recent afternoons and a few long nights. New photos go up after
+          every event we&rsquo;re allowed to shoot.</p>
+      </div>
+
+      <div class="shots">
+        <!-- REPLACE WITH REAL PHOTO -->
+        <figure class="shot shot--wide">
+          <span class="shot-art" aria-hidden="true"><svg viewBox="0 0 120 64" focusable="false"><use href="#i-slice"></use></svg></span>
+          <figcaption>Backyard bar at golden hour, Winter Park</figcaption>
+        </figure>
+        <!-- REPLACE WITH REAL PHOTO -->
+        <figure class="shot">
+          <span class="shot-art" aria-hidden="true"><svg viewBox="0 0 72 72" focusable="false"><use href="#i-wedge"></use></svg></span>
+          <figcaption>Fresh citrus, prepped the morning of</figcaption>
+        </figure>
+        <!-- REPLACE WITH REAL PHOTO -->
+        <figure class="shot">
+          <span class="shot-art" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><use href="#i-leaf"></use></svg></span>
+          <figcaption>Signature cocktail, named after the bride&rsquo;s dog</figcaption>
+        </figure>
+        <!-- REPLACE WITH REAL PHOTO -->
+        <figure class="shot">
+          <span class="shot-art" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><use href="#i-mark"></use></svg></span>
+          <figcaption>Menu cards on the back bar</figcaption>
+        </figure>
+        <!-- REPLACE WITH REAL PHOTO -->
+        <figure class="shot">
+          <span class="shot-art" aria-hidden="true"><svg viewBox="0 0 72 72" focusable="false"><use href="#i-wedge"></use></svg></span>
+          <figcaption>Toast, Tampa waterfront reception</figcaption>
+        </figure>
+        <!-- REPLACE WITH REAL PHOTO -->
+        <figure class="shot shot--wide">
+          <span class="shot-art" aria-hidden="true"><svg viewBox="0 0 120 64" focusable="false"><use href="#i-slice"></use></svg></span>
+          <figcaption>Setup, an hour before the first guest</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================= ABOUT ================================= -->
+  <section class="sec about" id="about" aria-labelledby="about-h">
+    <div class="wrap about-grid">
+
+      <div class="about-art">
+        <div class="about-blob" aria-hidden="true"></div>
+        <svg class="about-leaf" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#i-leaf"></use></svg>
+        <svg class="about-slice" viewBox="0 0 120 64" aria-hidden="true" focusable="false"><use href="#i-slice"></use></svg>
+        <!-- REPLACE WITH REAL PHOTO -->
+        <p class="about-cap">{{SISTER_NAME}} &amp; {{PARTNER_NAME}}, behind the bar</p>
+      </div>
+
+      <div class="about-copy">
+        <h2 id="about-h" class="h2">Hi &mdash; we&rsquo;re {{SISTER_NAME}} and {{PARTNER_NAME}}.</h2>
+        <p class="about-lede">We&rsquo;re both working bartenders. This isn&rsquo;t a side hustle we
+          read about online. It&rsquo;s the job we already do, brought to your backyard.</p>
+        <p>Between the two of us we&rsquo;ve spent years on Orlando and Tampa bars: the busy ones,
+          the fussy ones, the ones where a hundred people order at once and nobody waits. Love on
+          the Rocks started because friends kept asking us to work their parties, and we kept
+          saying yes, and eventually it stopped being a favor and started being the thing we
+          wanted to do full time.</p>
+        <p>The part we&rsquo;re proudest of is who we can call. Years behind the bar means a bench
+          of bartenders we&rsquo;ve actually worked shifts with, people we&rsquo;d trust with
+          our own wedding. When you book a 200-guest reception, you get a real crew, not whoever
+          answered a job posting on Thursday.</p>
+        <ul class="about-facts">
+          <li><strong>Home base</strong><span>Orlando &amp; Tampa</span></li>
+          <li><strong>We&rsquo;ll travel</strong><span>Anywhere the event justifies it</span></li>
+          <li><strong>Staffing</strong><span>A network of pro bartenders on call</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================================== FAQ ================================== -->
+  <section class="sec faq" id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq-wrap">
+      <div class="faq-side">
+        <h2 id="faq-h" class="h2">Questions people actually ask</h2>
+        <p class="sec-intro">If yours isn&rsquo;t here, just ask. We answer honestly, even when the
+          answer is &ldquo;you don&rsquo;t need that.&rdquo;</p>
+        <a class="btn btn-ghost" href="#quote">Ask us anything</a>
+      </div>
+
+      <div class="faq-list">
+        <details class="qa">
+          <summary><span>Do you provide the alcohol?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chev"></use></svg></summary>
+          <div class="qa-body"><p>No, you buy it, and that&rsquo;s deliberate. We send you an
+            exact shopping list with brands, bottle sizes and quantities based on your headcount and
+            drink list. You buy at retail instead of paying a bar markup, and unopened bottles are
+            yours to keep. We bring everything else: the bar, ice, coolers, mixers, juice, garnish,
+            glassware, tools, napkins and the people.</p></div>
+        </details>
+
+        <details class="qa">
+          <summary><span>Do you travel outside Orlando and Tampa?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chev"></use></svg></summary>
+          <div class="qa-body"><p>Often, yes. Anywhere along the I&#8209;4 corridor is routine, and
+            we go further when the event justifies the trip. Past a certain distance we add a travel
+            fee that covers fuel, the truck and crew time. You&rsquo;ll see that number in the
+            proposal before you agree to anything, never after.</p></div>
+        </details>
+
+        <details class="qa">
+          <summary><span>How far in advance should we book?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chev"></use></svg></summary>
+          <div class="qa-body"><p>For a wedding, six to nine months is comfortable. Florida
+            spring and fall Saturdays go first. For a backyard party, three to four weeks is usually
+            plenty. That said, we&rsquo;ve pulled off a shower with eight days&rsquo; notice. If your
+            date is close, ask anyway; the worst we can say is that we&rsquo;re booked.</p></div>
+        </details>
+
+        <details class="qa">
+          <summary><span>Are you insured? Can you provide a COI?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chev"></use></svg></summary>
+          <!-- GATED: only true once the liquor liability policy is bound -->
+          <div class="qa-body"><p>Yes. We carry general liability and liquor liability, and we can
+            issue a certificate of insurance naming your venue as additional insured. Most venues in
+            Orlando and Tampa require one before load-in. Send us the venue&rsquo;s contact and exact
+            wording and we&rsquo;ll handle it directly with them. It&rsquo;s not something you
+            should have to chase.</p></div>
+        </details>
+
+        <details class="qa">
+          <summary><span>How many bartenders do we need?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chev"></use></svg></summary>
+          <div class="qa-body"><p>Our rule of thumb is one bartender per 75 guests, two from 100,
+            plus a barback once you pass 150. Add one if the drink list is cocktail-heavy or the bar is a long walk
+            from the ice. Under-staffing is the number one reason a bar feels slow, so we&rsquo;d
+            rather tell you the honest number than win the job on a cheaper one.</p></div>
+        </details>
+
+        <details class="qa">
+          <summary><span>What&rsquo;s included in the bar setup?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chev"></use></svg></summary>
+          <div class="qa-body"><p>The portable bar itself, back-bar table, coolers, ice, all mixers
+            and sodas, fresh-pressed juice, house syrups, cut citrus and garnish, glassware or
+            upgraded acrylic, shakers, jiggers, strainers, picks, straws, napkins, trash bins with
+            liners, and printed menu cards. We arrive about an hour early to set it all up
+            and we break down and haul out at the end.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================ QUOTE FORM ================================ -->
+  <section class="sec quote" id="quote" aria-labelledby="quote-h">
+    <div class="wrap quote-grid">
+
+      <div class="quote-side">
+        <h2 id="quote-h" class="h2">Let&rsquo;s talk about your party</h2>
+        <p class="sec-intro">Fill this out and you&rsquo;ll hear back from a real person, one
+          of us, not a form letter. No deposit, no pressure, and we&rsquo;ll tell you if we think
+          you need less than you asked for.</p>
+        <ul class="quote-points">
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg> A written proposal within two business days</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg> Your drink list drafted before you pay anything</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg> Every fee spelled out, travel included</li>
+        </ul>
+        <p class="quote-alt">Rather just talk? Call or text
+          <a href="tel:{{PHONE_E164}}">{{PHONE}}</a>, or email
+          <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>.</p>
+      </div>
+
+      <form class="qform" id="quoteForm" action="https://formspree.io/f/{{FORMSPREE_ID}}" method="POST">
+
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+
+        <div class="fields">
+
+          <p class="field">
+            <label for="q-name">Your name <span class="req" aria-hidden="true">*</span></label>
+            <input id="q-name" name="name" type="text" autocomplete="name" required
+                   aria-describedby="e-name">
+            <span class="err" id="e-name"></span>
+          </p>
+
+          <p class="field">
+            <label for="q-email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input id="q-email" name="email" type="email" autocomplete="email" required
+                   aria-describedby="e-email">
+            <span class="err" id="e-email"></span>
+          </p>
+
+          <p class="field">
+            <label for="q-phone">Phone <span class="req" aria-hidden="true">*</span></label>
+            <input id="q-phone" name="phone" type="tel" autocomplete="tel" required
+                   aria-describedby="e-phone">
+            <span class="err" id="e-phone"></span>
+          </p>
+
+          <p class="field">
+            <label for="q-date">Event date <span class="req" aria-hidden="true">*</span></label>
+            <input id="q-date" name="event_date" type="date" required aria-describedby="e-date">
+            <span class="err" id="e-date"></span>
+          </p>
+
+          <p class="field">
+            <label for="q-type">Event type <span class="req" aria-hidden="true">*</span></label>
+            <span class="select-wrap">
+              <select id="q-type" name="event_type" required aria-describedby="e-type">
+                <option value="">Choose one</option>
+                <option>Wedding</option>
+                <option>Engagement party</option>
+                <option>Baby or bridal shower</option>
+                <option>Birthday</option>
+                <option>Backyard party or cookout</option>
+                <option>Corporate or brand event</option>
+                <option>Something else</option>
+              </select>
+              <svg class="ic select-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chev"></use></svg>
+            </span>
+            <span class="err" id="e-type"></span>
+          </p>
+
+          <p class="field">
+            <label for="q-guests">Guest count <span class="req" aria-hidden="true">*</span></label>
+            <input id="q-guests" name="guest_count" type="number" inputmode="numeric" min="1" max="2000"
+                   required aria-describedby="e-guests">
+            <span class="err" id="e-guests"></span>
+          </p>
+
+          <p class="field field--wide">
+            <label for="q-city">City or venue <span class="req" aria-hidden="true">*</span></label>
+            <input id="q-city" name="city_venue" type="text" autocomplete="address-level2" required
+                   aria-describedby="e-city hint-city">
+            <span class="hint" id="hint-city">Even &ldquo;my backyard in Seminole County&rdquo; works.</span>
+            <span class="err" id="e-city"></span>
+          </p>
+
+          <p class="field field--wide">
+            <label for="q-msg">Anything else we should know?</label>
+            <textarea id="q-msg" name="message" rows="5" aria-describedby="hint-msg"></textarea>
+            <span class="hint" id="hint-msg">Drinks you love, drinks you hate, timing, your planner&rsquo;s name. All useful.</span>
+          </p>
+
+          <!-- honeypot: real people never see or fill this -->
+          <p class="hp" aria-hidden="true">
+            <label for="q-hp">Leave this field empty</label>
+            <input id="q-hp" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </p>
+
+        </div>
+
+        <button class="btn btn-primary btn-full" type="submit">Send my request
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg>
+        </button>
+        <p class="form-fine">We&rsquo;ll only use this to answer you. No lists, no drip emails,
+          ever.</p>
+      </form>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ================================= FOOTER ================================= -->
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+
+    <div class="foot-brand">
+      <span class="brand">
+        <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#i-mark"></use></svg></span>
+        <span class="brand-type"><span class="brand-1">Love on</span><span class="brand-2">the Rocks</span></span>
+      </span>
+      <p class="foot-line">A mobile bar built by two working bartenders, for parties that should
+        feel easy.</p>
+    </div>
+
+    <div class="foot-col">
+      <h2 class="foot-h">Get in touch</h2>
+      <ul class="foot-list">
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg>
+          <a href="tel:{{PHONE_E164}}">{{PHONE}}</a></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg>
+          <a href="mailto:{{EMAIL}}">{{EMAIL}}</a></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ig"></use></svg>
+          <a href="{{INSTAGRAM_URL}}" rel="noopener">{{INSTAGRAM_HANDLE}}</a></li>
+      </ul>
+    </div>
+
+    <div class="foot-col">
+      <h2 class="foot-h">Where we work</h2>
+      <p class="foot-body">Orlando, Tampa and Central Florida &mdash; Winter Park, Kissimmee,
+        Sanford, Lakeland, Clearwater, St. Petersburg and everywhere in between. Farther afield
+        with a travel fee we&rsquo;ll quote up front.</p>
+    </div>
+
+    <div class="foot-col">
+      <h2 class="foot-h">Around the site</h2>
+      <ul class="foot-list foot-list--plain">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#menu">Signature menu</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#quote">Request a quote</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="wrap foot-base">
+    <p>&copy; <span id="yr">2026</span> Love on the Rocks. Mobile bartending in Orlando &amp; Tampa, Florida.</p>
+    <p>Client-provided alcohol. We provide the bar, the staff and everything else.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

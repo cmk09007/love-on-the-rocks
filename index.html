@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Love on the Rocks — Pick a Direction</title>
+<meta name="description" content="Three design directions for Love on the Rocks, a mobile bar serving Orlando, Tampa and Central Florida. Look at all three and pick the one that feels like the business.">
+<meta name="robots" content="noindex">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #F4F3F1;
+    color: #1B1B1B;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  h1, h2, h3, p, ul, li { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid #1B4DB1; outline-offset: 3px; }
+
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+  .top { padding: 48px 0 8px; }
+  .kicker {
+    font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+    color: #55534E; margin-bottom: 10px;
+  }
+  h1 { font-size: clamp(1.7rem, 6vw, 2.6rem); line-height: 1.15; font-weight: 700; }
+  .context { margin-top: 12px; font-size: clamp(1rem, 3.6vw, 1.15rem); color: #3A3936; max-width: 46ch; }
+
+  .grid {
+    display: grid; gap: 20px; margin: 36px 0 0;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 760px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .card {
+    display: flex; flex-direction: column;
+    background: #FFFFFF;
+    border: 1px solid #D8D5D0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .card-body { padding: 18px 18px 20px; display: flex; flex-direction: column; flex: 1; }
+  .card h3 { font-size: 1.2rem; font-weight: 700; }
+  .card .who { margin-top: 8px; color: #4A4844; font-size: .97rem; flex: 1; }
+  .view {
+    display: inline-block; margin-top: 18px; align-self: start;
+    background: #1B1B1B; color: #FFFFFF; text-decoration: none;
+    font-size: .95rem; font-weight: 600;
+    padding: 11px 16px; border-radius: 6px;
+  }
+  .view:hover { background: #333230; }
+
+  /* preview tiles — each rendered in that variant's own palette (spec §3) */
+  .pv { padding: 20px 18px; border-bottom: 1px solid #D8D5D0;
+        min-height: 128px; display: flex; flex-direction: column; justify-content: center; }
+  .pv-mark { font-size: 1.15rem; line-height: 1.2; }
+  .pv-line { margin-top: 8px; font-size: .8rem; line-height: 1.45; }
+  .pv-dots { display: flex; gap: 8px; margin-top: 14px; }
+  .pv-dots span { width: 18px; height: 18px; border-radius: 50%; display: block; }
+
+  .pv-1 { background: #0F0E0C; }
+  .pv-1 .pv-mark { color: #F5F1E8; font-family: "Iowan Old Style", Georgia, "Times New Roman", serif; letter-spacing: .01em; }
+  .pv-1 .pv-line { color: #A79E8C; letter-spacing: .18em; text-transform: uppercase; font-size: .68rem; }
+  .pv-1 .pv-dots span:nth-child(1) { background: #C9A227; }
+  .pv-1 .pv-dots span:nth-child(2) { background: #E3C46A; }
+  .pv-1 .pv-dots span:nth-child(3) { background: #17150F; box-shadow: inset 0 0 0 1px rgba(201,162,39,.5); }
+
+  .pv-2 { background: #FDF8F0; }
+  .pv-2 .pv-mark { color: #2A2118; font-family: Georgia, "Times New Roman", serif; }
+  .pv-2 .pv-line { color: #7A6A57; }
+  .pv-2 .pv-dots span:nth-child(1) { background: #C4623C; }
+  .pv-2 .pv-dots span:nth-child(2) { background: #E8A33D; }
+  .pv-2 .pv-dots span:nth-child(3) { background: #7C8B6F; }
+
+  .pv-3 { background: #08080A; }
+  .pv-3 .pv-mark { color: #FAFAFA; font-family: "Arial Narrow", Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; font-size: 1.35rem; }
+  .pv-3 .pv-line { color: #8E8E99; }
+  .pv-3 .pv-dots span:nth-child(1) { background: #FF2E63; }
+  .pv-3 .pv-dots span:nth-child(2) { background: #00E5FF; }
+  .pv-3 .pv-dots span:nth-child(3) { background: #111114; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+
+  .note {
+    margin: 36px 0 0; padding: 16px 18px;
+    background: #EAE8E4; border: 1px solid #D8D5D0; border-radius: 8px;
+    font-size: .95rem; color: #3A3936;
+  }
+  .note strong { font-weight: 700; }
+
+  footer { padding: 28px 0 48px; color: #55534E; font-size: .88rem; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  code { font-size: .9em; background: #FFFFFF; border: 1px solid #D8D5D0; border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <p class="kicker">Mobile Bar · Orlando &amp; Tampa</p>
+  <h1>Love on the Rocks</h1>
+  <p class="context">Three directions. Tell me which one feels like your business.</p>
+</header>
+
+<main class="wrap">
+  <h2 id="dir-h" class="sr-only">The three directions</h2>
+  <ul class="grid" aria-labelledby="dir-h">
+
+    <li class="card">
+      <div class="pv pv-1" aria-hidden="true">
+        <p class="pv-line">Mobile Bar Service</p>
+        <p class="pv-mark">Love on the Rocks</p>
+        <p class="pv-dots"><span></span><span></span><span></span></p>
+      </div>
+      <div class="card-body">
+        <h3>Midnight Velvet</h3>
+        <p class="who">Dark, candlelit and restrained — aimed at weddings and upscale private evenings, where the couple is comparing you against a hotel bar.</p>
+        <a class="view" href="v1/">View this version<span class="sr-only"> — Midnight Velvet</span></a>
+      </div>
+    </li>
+
+    <li class="card">
+      <div class="pv pv-2" aria-hidden="true">
+        <p class="pv-line">Orlando, Tampa &amp; Central Florida</p>
+        <p class="pv-mark">Love on the Rocks</p>
+        <p class="pv-dots"><span></span><span></span><span></span></p>
+      </div>
+      <div class="card-body">
+        <h3>Coastal Citrus</h3>
+        <p class="who">Sunlit, warm and easy to talk to — aimed at backyard weddings, showers and daytime Florida parties booked by someone who wants it to feel friendly.</p>
+        <a class="view" href="v2/">View this version<span class="sr-only"> — Coastal Citrus</span></a>
+      </div>
+    </li>
+
+    <li class="card">
+      <div class="pv pv-3" aria-hidden="true">
+        <p class="pv-line">Mobile bar crew · Est. Central Florida</p>
+        <p class="pv-mark">Love on the Rocks</p>
+        <p class="pv-dots"><span></span><span></span><span></span></p>
+      </div>
+      <div class="card-body">
+        <h3>Neon Social</h3>
+        <p class="who">Loud, high-contrast and nightlife-flavored — aimed at corporate activations, birthdays and brand pop-ups, where the bar is part of the show.</p>
+        <a class="view" href="v3/">View this version<span class="sr-only"> — Neon Social</span></a>
+      </div>
+    </li>
+
+  </ul>
+
+  <p class="note"><strong>All three are the same site.</strong> Same sections, same information — only the look and the wording change. Phone number, email, Instagram and the package prices are still placeholders and show on the page as <code>{{PHONE}}</code>, <code>{{EMAIL}}</code> and so on. Once you pick a direction, send me the real details and prices and I'll drop them in.</p>
+</main>
+
+<footer class="wrap">
+  <p>Built for Love on the Rocks — pick one and text me the name.</p>
+</footer>
+
+</body>
+</html>

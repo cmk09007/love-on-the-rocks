@@ -1,0 +1,9 @@
+# Financials and research live in the Second-Brain vault, never in the public repo.
+# Vault copy: Second-Brain/Projects/Love-on-the-Rocks/
+docs/business-plan.md
+docs/menu-and-margins.md
+docs/cost-model.csv
+research/
+
+# Tooling scratch
+.playwright-mcp/
