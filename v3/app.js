@@ -111,7 +111,7 @@
 
   if (!still && 'IntersectionObserver' in window) {
     var targets = doc.querySelectorAll(
-      '.sec__head, .svc__item, .step, .block__in, .tier, .drink, .gal__slot, .about__body, .about__facts, .qa, .quote__pitch, .form'
+      '.sec__head, .svc__item, .step, .block__in, .tier, .drink, .gal__slot, .about__body, .about__media, .about__facts, .qa, .quote__pitch, .form'
     );
 
     var io = new IntersectionObserver(function (entries) {

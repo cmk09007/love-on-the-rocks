@@ -315,16 +315,46 @@ a { color: inherit; }
   border-bottom: 1px solid var(--line-soft);
 }
 
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 46%;
+  z-index: 0;
+}
+
+/* Scrim. These alphas are not decorative — they are what carries the hero text to
+   WCAG AA over the photograph, whose candle flames blow out to near-white and
+   land in a different place at every viewport width. The 0.76 floor across the
+   text band is the load-bearing number: at that opacity the brightest possible
+   pixel composites to rgb(73,72,70), which clears 4.5:1 for --ink and
+   --accent-hi. Do not lighten it. */
 .hero-veil {
   position: absolute;
-  inset: -20%;
+  inset: 0;
+  z-index: 1;
   background:
-    radial-gradient(58% 42% at 50% 34%, rgba(201, 162, 39, 0.20), transparent 68%),
-    radial-gradient(90% 70% at 50% 110%, rgba(201, 162, 39, 0.07), transparent 70%);
+    radial-gradient(72% 58% at 50% 46%,
+      rgba(15, 14, 12, 0.34) 0%,
+      rgba(15, 14, 12, 0.00) 100%),
+    linear-gradient(to bottom,
+      rgba(15, 14, 12, 0.92) 0%,
+      rgba(15, 14, 12, 0.76) 16%,
+      rgba(15, 14, 12, 0.76) 78%,
+      rgba(15, 14, 12, 0.94) 93%,
+      var(--bg) 100%);
   pointer-events: none;
 }
 
-.hero-in { position: relative; }
+/* Narrow viewports crop to a slice of the photograph — pull the frame left so the
+   candles and back bar stay in shot instead of the empty curtain. */
+@media (max-width: 700px) {
+  .hero-img { object-position: 34% 52%; }
+}
+
+.hero-in { position: relative; z-index: 2; }
 
 .hero-eyebrow { margin-bottom: 1.75rem; }
 
@@ -364,7 +394,8 @@ a { color: inherit; }
   font-size: 0.8125rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--muted);
+  /* brass, not --muted: --muted cannot reach 4.5:1 over the hero photograph */
+  color: var(--accent-hi);
 }
 
 .hero-cta {
@@ -377,6 +408,7 @@ a { color: inherit; }
 
 .hero-scroll {
   position: absolute;
+  z-index: 2;
   left: 50%;
   bottom: 1.75rem;
   transform: translateX(-50%);
@@ -691,28 +723,28 @@ a { color: inherit; }
 
 .plate {
   position: relative;
-  display: grid;
-  place-items: center;
-  color: var(--accent);
   border: 1px solid var(--line-soft);
-  background:
-    radial-gradient(70% 60% at 50% 40%, rgba(201, 162, 39, 0.10), transparent 70%),
-    repeating-linear-gradient(135deg, rgba(245, 241, 232, 0.022) 0 2px, transparent 2px 9px),
-    var(--surface);
+  background: var(--surface);
   overflow: hidden;
 }
+/* brass hairline inset, drawn over the photograph */
 .plate::after {
   content: "";
   position: absolute;
   inset: 10px;
   border: 1px solid var(--line-soft);
   pointer-events: none;
+  z-index: 1;
 }
-.plate svg { opacity: 0.55; width: clamp(44px, 12vw, 80px); height: auto; }
+.plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
 .gal-grid .plate { grid-column: span 6; aspect-ratio: 4 / 3; }
 .gal-grid .p6 { aspect-ratio: 2 / 1; }
-.gal-grid .p6 svg { width: clamp(120px, 40vw, 200px); }
+.gal-grid .p6 img { object-position: 50% 58%; }
 
 @media (min-width: 720px) {
   .gal-grid { gap: 1rem; }
@@ -739,8 +771,7 @@ a { color: inherit; }
 
 .about-in { display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); align-items: center; }
 
-.portrait { aspect-ratio: 4 / 5; }
-.portrait svg { width: clamp(90px, 26vw, 150px); }
+.portrait { aspect-ratio: 5 / 4; }
 
 .about-body p + p { margin-top: 1.35rem; }
 .about-body p:not(.lede):not(.eyebrow) { color: var(--muted); max-width: 58ch; }

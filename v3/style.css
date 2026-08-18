@@ -194,15 +194,17 @@ section[id],main{scroll-margin-top:80px}
 }
 
 /* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero__glow{
-  position:absolute;inset:-25% -20% -35% -20%;
-  background:
-    radial-gradient(60% 55% at 22% 40%,rgba(255,46,99,.30),transparent 70%),
-    radial-gradient(50% 50% at 82% 22%,rgba(0,229,255,.20),transparent 72%);
-  pointer-events:none;
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg)}
+/* Small screens: the photograph is a hard-edged full-bleed band and the copy sits
+   below it on solid --bg, so nothing sets type over a busy frame at 320px.
+   From 900px up the same file goes full-bleed behind the copy — see the block below. */
+.hero__img{
+  position:relative;z-index:0;
+  width:100%;height:auto;
+  aspect-ratio:2/1;object-fit:cover;object-position:20% 50%;
 }
-.hero__in{position:relative;padding-block:clamp(3.5rem,11vw,7.5rem) clamp(3rem,8vw,6rem)}
+.hero__scrim{display:none}
+.hero__in{position:relative;z-index:1;padding-block:clamp(2.25rem,7vw,3.5rem) clamp(3rem,8vw,6rem)}
 .hero__kicker{
   font-size:.8rem;text-transform:uppercase;letter-spacing:.22em;
   color:var(--accent-2);font-weight:500;margin-bottom:var(--s3);
@@ -228,25 +230,36 @@ h1{margin:0 0 var(--s3)}
   margin-bottom:var(--s2);text-wrap:pretty;
 }
 .hero__area{
-  /* --muted sits at 4.37:1 over the hero glow peak; --ink holds 13.6:1 there. */
+  /* --ink, never --muted: this line sits over the photograph from 900px up. */
   color:var(--ink);font-size:.95rem;letter-spacing:.03em;
   margin-bottom:var(--s4);
 }
 .hero__cta{display:flex;flex-wrap:wrap;gap:var(--s2)}
 
 @media (min-width:900px){
-  .hero__in{
-    display:grid;
-    grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
-    grid-template-areas:"kick kick" "title sub" "cta area";
-    column-gap:clamp(2rem,5vw,4.5rem);
-    align-items:end;
+  /* The photograph is composed left-heavy: the lit bottle wall occupies the left
+     ~59% and the right of the frame falls away to near-black. Hold the image at
+     object-position 4% so that wall never gets cropped, and put the copy column in
+     the dark right side rather than flattening the whole photo under a scrim. */
+  .hero{display:flex;align-items:center;min-height:clamp(33rem,74vh,45rem)}
+  .hero__img{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;object-position:4% 50%;
   }
-  .hero__kicker{grid-area:kick}
-  h1{grid-area:title;margin-bottom:0}
-  .hero__sub{grid-area:sub;margin-bottom:0;align-self:end}
-  .hero__area{grid-area:area;margin-bottom:0;align-self:center;text-align:right}
-  .hero__cta{grid-area:cta;margin-top:clamp(2rem,4vw,3rem)}
+  .hero__scrim{
+    display:block;position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:linear-gradient(90deg,
+      rgba(8,8,10,0) 0%,
+      rgba(8,8,10,0) 24%,
+      rgba(8,8,10,.58) 39%,
+      rgba(8,8,10,.88) 50%,
+      rgba(8,8,10,.94) 62%,
+      rgba(8,8,10,.96) 100%);
+  }
+  .hero__in{width:100%;padding-block:clamp(3.5rem,8vw,6rem)}
+  .hero__copy{margin-inline-start:auto;width:min(100%,56%)}
+  .hero__line{font-size:clamp(2.85rem,6.2vw,4.75rem)}
 }
 
 /* ---------- marquee (signature) ---------- */
@@ -423,32 +436,25 @@ h1{margin:0 0 var(--s3)}
 .gal__slot{
   position:relative;aspect-ratio:4/3;margin:0;
   border:1px solid var(--line);
-  display:flex;align-items:flex-end;
   overflow:hidden;
   background-color:var(--surface);
 }
-.gal__slot::before{
-  content:"";position:absolute;inset:0;
-  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px);
-  pointer-events:none;
-}
-.gal__slot::after{
-  content:"";position:absolute;inset:14px 14px 58px;
-  border:1px solid rgba(250,250,250,.16);
-  pointer-events:none;
-}
-.gal__slot--a{background-image:radial-gradient(75% 60% at 30% 25%,rgba(255,46,99,.55),transparent 70%),linear-gradient(150deg,#1b0c14,#08080A 70%)}
-.gal__slot--b{background-image:radial-gradient(70% 55% at 70% 30%,rgba(0,229,255,.42),transparent 72%),linear-gradient(200deg,#07171b,#08080A 72%)}
-.gal__slot--c{background-image:radial-gradient(65% 55% at 50% 80%,rgba(255,46,99,.35),transparent 70%),radial-gradient(55% 45% at 25% 20%,rgba(0,229,255,.30),transparent 72%),linear-gradient(120deg,#12121a,#08080A 75%)}
+.gal__slot img{width:100%;height:100%;object-fit:cover}
+/* Hard-edged solid caption plate, not a soft gradient: these frames run from black
+   to blown-out neon, and a solid ground is the only one whose contrast is a fixed
+   number regardless of what pixel sits behind it. */
 .gal__slot figcaption{
-  position:relative;z-index:1;width:100%;
-  padding:.85rem 1rem;
-  background:linear-gradient(to top,rgba(8,8,10,.92),rgba(8,8,10,0));
+  position:absolute;left:0;right:0;bottom:0;z-index:1;
+  padding:.7rem 1rem .8rem;
+  background:rgba(8,8,10,.92);
+  border-top:2px solid var(--accent);
   font-size:.85rem;letter-spacing:.02em;color:var(--ink);
 }
 
 /* ---------- about ---------- */
 .about{display:grid;gap:clamp(2rem,5vw,4rem)}
+.about__media{margin:0;border:1px solid var(--line);overflow:hidden;background:var(--surface)}
+.about__media img{width:100%;height:auto}
 .about__body p + p{margin-top:var(--s2);color:var(--muted);max-width:62ch;text-wrap:pretty}
 .about__facts{display:grid;gap:0;align-content:start;margin:0}
 .about__facts > div{padding-block:1.1rem;border-top:1px solid var(--line)}
@@ -459,7 +465,19 @@ h1{margin:0 0 var(--s3)}
 }
 .about__facts dd{margin:0;color:var(--muted);font-size:.97rem;max-width:32ch}
 @media (min-width:900px){
-  .about{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+  .about{
+    grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+    grid-template-areas:"body media" "facts media";
+    column-gap:clamp(2rem,5vw,4rem);
+    row-gap:clamp(2rem,4vw,3rem);
+    align-items:start;
+  }
+  .about__body{grid-area:body}
+  .about__facts{grid-area:facts}
+  /* The photo carries the full height of the copy column, so it crops to a
+     portrait frame around the tools rather than leaving a dead corner. */
+  .about__media{grid-area:media;align-self:stretch}
+  .about__media img{height:100%;object-fit:cover}
 }
 
 /* ---------- FAQ ---------- */
@@ -580,7 +598,6 @@ h1{margin:0 0 var(--s3)}
 
 @media (min-width:560px){
   .gal{grid-template-columns:repeat(2,1fr)}
-  .gal__slot{aspect-ratio:4/5}
 }
 @media (min-width:960px){
   .gal{grid-template-columns:repeat(3,1fr)}

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Love on the Rocks — Pick a Direction</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23222'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
 <meta name="description" content="Three design directions for Love on the Rocks, a mobile bar serving Orlando, Tampa and Central Florida. Look at all three and pick the one that feels like the business.">
 <meta name="robots" content="noindex">
 <style>
@@ -56,34 +57,9 @@
   }
   .view:hover { background: #333230; }
 
-  /* preview tiles — each rendered in that variant's own palette (spec §3) */
-  .pv { padding: 20px 18px; border-bottom: 1px solid #D8D5D0;
-        min-height: 128px; display: flex; flex-direction: column; justify-content: center; }
-  .pv-mark { font-size: 1.15rem; line-height: 1.2; }
-  .pv-line { margin-top: 8px; font-size: .8rem; line-height: 1.45; }
-  .pv-dots { display: flex; gap: 8px; margin-top: 14px; }
-  .pv-dots span { width: 18px; height: 18px; border-radius: 50%; display: block; }
-
-  .pv-1 { background: #0F0E0C; }
-  .pv-1 .pv-mark { color: #F5F1E8; font-family: "Iowan Old Style", Georgia, "Times New Roman", serif; letter-spacing: .01em; }
-  .pv-1 .pv-line { color: #A79E8C; letter-spacing: .18em; text-transform: uppercase; font-size: .68rem; }
-  .pv-1 .pv-dots span:nth-child(1) { background: #C9A227; }
-  .pv-1 .pv-dots span:nth-child(2) { background: #E3C46A; }
-  .pv-1 .pv-dots span:nth-child(3) { background: #17150F; box-shadow: inset 0 0 0 1px rgba(201,162,39,.5); }
-
-  .pv-2 { background: #FDF8F0; }
-  .pv-2 .pv-mark { color: #2A2118; font-family: Georgia, "Times New Roman", serif; }
-  .pv-2 .pv-line { color: #7A6A57; }
-  .pv-2 .pv-dots span:nth-child(1) { background: #C4623C; }
-  .pv-2 .pv-dots span:nth-child(2) { background: #E8A33D; }
-  .pv-2 .pv-dots span:nth-child(3) { background: #7C8B6F; }
-
-  .pv-3 { background: #08080A; }
-  .pv-3 .pv-mark { color: #FAFAFA; font-family: "Arial Narrow", Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; font-size: 1.35rem; }
-  .pv-3 .pv-line { color: #8E8E99; }
-  .pv-3 .pv-dots span:nth-child(1) { background: #FF2E63; }
-  .pv-3 .pv-dots span:nth-child(2) { background: #00E5FF; }
-  .pv-3 .pv-dots span:nth-child(3) { background: #111114; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+  /* card photo — one real shot per direction, all 1200x896 so cards stay equal */
+  .card-img { display: block; width: 100%; max-width: 100%; height: auto;
+              border-bottom: 1px solid #D8D5D0; background: #EAE8E4; }
 
   .note {
     margin: 36px 0 0; padding: 16px 18px;
@@ -112,11 +88,8 @@
   <ul class="grid" aria-labelledby="dir-h">
 
     <li class="card">
-      <div class="pv pv-1" aria-hidden="true">
-        <p class="pv-line">Mobile Bar Service</p>
-        <p class="pv-mark">Love on the Rocks</p>
-        <p class="pv-dots"><span></span><span></span><span></span></p>
-      </div>
+      <img class="card-img" src="assets/v1-g1.jpg" width="1200" height="896"
+           loading="eager" fetchpriority="high" decoding="async" alt="An amber cocktail in a coupe glass with an orange twist, lit by a single candle on a dark polished walnut bar.">
       <div class="card-body">
         <h3>Midnight Velvet</h3>
         <p class="who">Dark, candlelit and restrained — aimed at weddings and upscale private evenings, where the couple is comparing you against a hotel bar.</p>
@@ -125,11 +98,8 @@
     </li>
 
     <li class="card">
-      <div class="pv pv-2" aria-hidden="true">
-        <p class="pv-line">Orlando, Tampa &amp; Central Florida</p>
-        <p class="pv-mark">Love on the Rocks</p>
-        <p class="pv-dots"><span></span><span></span><span></span></p>
-      </div>
+      <img class="card-img" src="assets/v2-g1.jpg" width="1200" height="896"
+           loading="lazy" decoding="async" alt="A salt-rimmed margarita with a lime wheel on a sunlit terracotta patio ledge, fresh mint beside it.">
       <div class="card-body">
         <h3>Coastal Citrus</h3>
         <p class="who">Sunlit, warm and easy to talk to — aimed at backyard weddings, showers and daytime Florida parties booked by someone who wants it to feel friendly.</p>
@@ -138,11 +108,8 @@
     </li>
 
     <li class="card">
-      <div class="pv pv-3" aria-hidden="true">
-        <p class="pv-line">Mobile bar crew · Est. Central Florida</p>
-        <p class="pv-mark">Love on the Rocks</p>
-        <p class="pv-dots"><span></span><span></span><span></span></p>
-      </div>
+      <img class="card-img" src="assets/v3-g1.jpg" width="1200" height="896"
+           loading="lazy" decoding="async" alt="A whisky glass over a large ice cube on a black reflective bar, lit from the sides by pink and cyan neon.">
       <div class="card-body">
         <h3>Neon Social</h3>
         <p class="who">Loud, high-contrast and nightlife-flavored — aimed at corporate activations, birthdays and brand pop-ups, where the bar is part of the show.</p>
